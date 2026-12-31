@@ -1,0 +1,20 @@
+# Copy to terraform.tfvars and fill in. Do NOT commit real values.
+
+region           = "us-east-1"
+name_prefix      = "firebase-backup"          # also used as the S3 bucket prefix
+firebase_project = "my-app-prod"              # Firebase project id to back up
+
+# Name of an SSM Parameter Store SecureString you created that holds the
+# Firebase service-account JSON. Create it once, out of band, e.g.:
+#   aws ssm put-parameter --name "/firebase-backup/service-account" \
+#     --type SecureString --value file://service-account.json
+ssm_sa_param = "/firebase-backup/service-account"
+
+# Networking for the ephemeral runner (needs outbound internet via NAT/IGW)
+vpc_id    = "vpc-xxxxxxxx"
+subnet_id = "subnet-xxxxxxxx"
+ami_id    = "ami-xxxxxxxx"                     # an Ubuntu AMI in your region
+
+backup_rtdb           = false                  # also export Realtime Database
+schedule_expression   = "cron(0 8 * * ? *)"    # 08:00 UTC daily
+backup_retention_days = 90

@@ -1,0 +1,17 @@
+# Terraform
+.terraform/
+.build/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+crash.log
+
+# Secrets / credentials — never commit these
+service-account.json
+GOOGLE_APPLICATION_CREDENTIALS.json
+*.pem
+.env
+
+# Backup artifacts
+backups/
+*.zip
