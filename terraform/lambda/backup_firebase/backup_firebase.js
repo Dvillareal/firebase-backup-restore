@@ -46,7 +46,7 @@ export GOOGLE_APPLICATION_CREDENTIALS="$WORK/service-account.json"
 STAMP="$(date +%Y%m%d_%H%M%S)"
 NAME="$ENV_PROJECT-$STAMP"
 mkdir -p "$WORK/$NAME"
-firebase use "$ENV_PROJECT"
+# --project is passed per-command, so no Firebase project directory is needed.
 firebase auth:export "$WORK/$NAME/auth-users.json" --format=JSON --project "$ENV_PROJECT"
 if [ "$BACKUP_RTDB" = "true" ]; then
   firebase database:get / --project "$ENV_PROJECT" --output "$WORK/$NAME/rtdb.json"

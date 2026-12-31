@@ -42,7 +42,8 @@ unzip -q "$ARTIFACT" -d "$TMP"
 ROOT="$(find "$TMP" -maxdepth 1 -mindepth 1 -type d | head -1)"
 [ -n "$ROOT" ] || ROOT="$TMP"
 
-firebase use "$TARGET"
+# The target project is passed per-command with --project; no Firebase project
+# directory is required in the working directory.
 
 # 1) Authentication users
 if [ -f "$ROOT/auth-users.json" ]; then

@@ -47,8 +47,8 @@ echo "  Output     : ${OUT_DIR}/${NAME}.zip"
 echo "  Started    : $STAMP"
 echo "=============================================================================="
 
-firebase use --clear >/dev/null 2>&1 || true
-firebase use "$PROJECT"
+# The project is selected per-command with --project, so no Firebase project
+# directory (firebase.json/.firebaserc) is required in the working directory.
 
 # 1) Authentication users (always)
 echo "-- Exporting Authentication users..."
